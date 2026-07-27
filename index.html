@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dubious Disc | Coming Soon</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at center, #1a0033 0%, #050010 55%, #000 100%);
+        color: #00ffff;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Scanline effect */
+    body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            repeating-linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.04) 0px,
+                rgba(255,255,255,0.04) 1px,
+                transparent 2px,
+                transparent 4px
+            );
+        pointer-events: none;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 2;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        letter-spacing: 12px;
+        margin: 0;
+        color: #ff00ff;
+        text-shadow:
+            0 0 10px #ff00ff,
+            0 0 25px #ff00ff,
+            4px 4px 0 #00ffff;
+    }
+
+    .subtitle {
+        margin-top: 25px;
+        font-size: 1.5rem;
+        color: #00ffff;
+        text-shadow: 0 0 15px #00ffff;
+    }
+
+    .status {
+        margin-top: 20px;
+        color: #ffff00;
+        font-size: 1rem;
+        letter-spacing: 3px;
+    }
+
+    /* Retro disc */
+    .disc {
+        width: 220px;
+        height: 220px;
+        margin: 50px auto;
+        border-radius: 50%;
+        background:
+            repeating-radial-gradient(
+                circle,
+                #111 0px,
+                #111 10px,
+                #333 12px,
+                #111 18px
+            );
+        border: 5px solid #00ffff;
+        box-shadow:
+            0 0 15px #00ffff,
+            0 0 40px #ff00ff,
+            inset 0 0 25px black;
+
+        animation: spin 4s linear infinite;
+        position: relative;
+    }
+
+    .disc::before {
+        content: "";
+        position: absolute;
+        width: 55px;
+        height: 55px;
+        background: #ff00ff;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 20px #ff00ff;
+    }
+
+    .disc::after {
+        content: "D";
+        position: absolute;
+        color: #00ffff;
+        font-size: 30px;
+        font-weight: bold;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .footer {
+        margin-top: 40px;
+        font-size: .9rem;
+        color: #888;
+    }
+
+    /* Neon flicker */
+    .flicker {
+        animation: flicker 3s infinite;
+    }
+
+    @keyframes flicker {
+        0%, 18%, 22%, 55%, 100% {
+            opacity: 1;
+        }
+        20%, 54% {
+            opacity: .4;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="flicker">DUBIOUS DISC</h1>
+
+    <div class="disc"></div>
+
+    <div class="subtitle">
+        SYSTEM INITIALIZING...
+    </div>
+
+    <div class="status">
+        COMING SOON // DATA CORE UNDER CONSTRUCTION
+    </div>
+
+    <div class="footer">
+        dubious-disc.xyz
+    </div>
+
+</div>
+
+</body>
+</html>
