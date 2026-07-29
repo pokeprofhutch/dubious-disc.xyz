@@ -4,174 +4,321 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dubious Disc | Coming Soon</title>
+<title>Dubious Disc</title>
 
 <style>
-    * {
-        box-sizing: border-box;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #162033 0%, #05050d 55%, #000 100%);
+    color: #00ffff;
+    font-family: "Courier New", monospace;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Cyber grid */
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(0,255,255,.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,0,255,.08) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+    perspective: 500px;
+}
+
+
+/* Scanlines */
+
+body::after {
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(0,255,255,.04) 4px
+        );
+}
+
+
+.container {
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+
+/* DISC */
+
+.disc {
+    width:280px;
+    height:280px;
+
+    border-radius:50%;
+
+    position:relative;
+    margin:auto;
+    
+    animation: spin 12s linear infinite;
+
+    background:
+        radial-gradient(
+            circle,
+            #111 0%,
+            #222 25%,
+            #090909 60%,
+            #000 100%
+        );
+
+    box-shadow:
+        0 0 20px #00ffff,
+        0 0 50px #ff00ff,
+        inset 0 0 40px #00ffff55;
+}
+
+
+/* holographic rainbow */
+
+.disc::before {
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            transparent,
+            #00ffff,
+            transparent,
+            #ff00ff,
+            transparent,
+            #ffff00,
+            transparent
+        );
+
+    opacity:.35;
+
+    animation:
+        holo 5s linear infinite;
+}
+
+
+/* data rings */
+
+.disc::after {
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border-radius:50%;
+
+    border:
+
+        2px solid rgba(0,255,255,.4);
+
+    box-shadow:
+
+        0 0 0 20px transparent,
+        0 0 0 40px rgba(255,0,255,.15),
+        0 0 0 70px rgba(0,255,255,.08);
+
+}
+
+
+/* center hub */
+
+.hub {
+
+    position:absolute;
+
+    width:75px;
+    height:75px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #00ffff,
+            #111 45%
+        );
+
+    border:4px solid #ccc;
+
+    box-shadow:
+
+        0 0 20px cyan;
+
+}
+
+
+.hole {
+
+    position:absolute;
+
+    width:15px;
+    height:15px;
+
+    background:#000;
+
+    border-radius:50%;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+}
+
+
+/* Text */
+
+h1 {
+
+    margin-top:45px;
+
+    font-size:4rem;
+
+    letter-spacing:8px;
+
+    color:#00ffff;
+
+    text-shadow:
+
+        0 0 10px cyan,
+        0 0 20px cyan,
+        0 0 40px magenta;
+
+}
+
+
+.status {
+
+    margin-top:20px;
+
+    font-size:1.4rem;
+
+    color:#ff00ff;
+
+    letter-spacing:5px;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+/* Animations */
+
+
+@keyframes spin {
+
+    from {
+        transform:rotate(0deg);
     }
 
-    body {
-        margin: 0;
-        height: 100vh;
-        overflow: hidden;
-        background:
-            radial-gradient(circle at center, #1a0033 0%, #050010 55%, #000 100%);
-        color: #00ffff;
-        font-family: "Courier New", monospace;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+    to {
+        transform:rotate(360deg);
     }
 
-    /* Scanline effect */
-    body::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-            repeating-linear-gradient(
-                to bottom,
-                rgba(255,255,255,0.04) 0px,
-                rgba(255,255,255,0.04) 1px,
-                transparent 2px,
-                transparent 4px
-            );
-        pointer-events: none;
+}
+
+
+@keyframes holo {
+
+    from {
+        transform:rotate(0deg);
     }
 
-    .container {
-        text-align: center;
-        z-index: 2;
-        padding: 30px;
+    to {
+        transform:rotate(360deg);
     }
 
-    h1 {
-        font-size: clamp(3rem, 8vw, 6rem);
-        letter-spacing: 12px;
-        margin: 0;
-        color: #ff00ff;
-        text-shadow:
-            0 0 10px #ff00ff,
-            0 0 25px #ff00ff,
-            4px 4px 0 #00ffff;
+}
+
+
+@keyframes pulse {
+
+    0%,100% {
+        opacity:.5;
     }
 
-    .subtitle {
-        margin-top: 25px;
-        font-size: 1.5rem;
-        color: #00ffff;
-        text-shadow: 0 0 15px #00ffff;
+    50% {
+        opacity:1;
     }
 
-    .status {
-        margin-top: 20px;
-        color: #ffff00;
-        font-size: 1rem;
-        letter-spacing: 3px;
-    }
-
-    /* Retro disc */
-    .disc {
-        width: 220px;
-        height: 220px;
-        margin: 50px auto;
-        border-radius: 50%;
-        background:
-            repeating-radial-gradient(
-                circle,
-                #111 0px,
-                #111 10px,
-                #333 12px,
-                #111 18px
-            );
-        border: 5px solid #00ffff;
-        box-shadow:
-            0 0 15px #00ffff,
-            0 0 40px #ff00ff,
-            inset 0 0 25px black;
-
-        animation: spin 4s linear infinite;
-        position: relative;
-    }
-
-    .disc::before {
-        content: "";
-        position: absolute;
-        width: 55px;
-        height: 55px;
-        background: #ff00ff;
-        border-radius: 50%;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        box-shadow: 0 0 20px #ff00ff;
-    }
-
-    .disc::after {
-        content: "D";
-        position: absolute;
-        color: #00ffff;
-        font-size: 30px;
-        font-weight: bold;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-
-    @keyframes spin {
-        from {
-            transform: rotate(0deg);
-        }
-        to {
-            transform: rotate(360deg);
-        }
-    }
-
-    .footer {
-        margin-top: 40px;
-        font-size: .9rem;
-        color: #888;
-    }
-
-    /* Neon flicker */
-    .flicker {
-        animation: flicker 3s infinite;
-    }
-
-    @keyframes flicker {
-        0%, 18%, 22%, 55%, 100% {
-            opacity: 1;
-        }
-        20%, 54% {
-            opacity: .4;
-        }
-    }
+}
 
 </style>
+
 </head>
+
 
 <body>
 
 <div class="container">
 
-    <h1 class="flicker">DUBIOUS DISC</h1>
 
-    <div class="disc"></div>
+    <div class="disc">
 
-    <div class="subtitle">
-        SYSTEM INITIALIZING...
+        <div class="hub">
+
+            <div class="hole"></div>
+
+        </div>
+
     </div>
+
+
+    <h1>
+        DUBIOUS DISC
+    </h1>
+
 
     <div class="status">
-        COMING SOON // DATA CORE UNDER CONSTRUCTION
+        // COMING SOON //
     </div>
 
-    <div class="footer">
-        dubious-disc.xyz
-    </div>
 
 </div>
+
 
 </body>
 </html>
