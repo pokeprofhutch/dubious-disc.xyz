@@ -1,0 +1,22 @@
+Verification
+
+├── Account Verification
+│
+├── Game Verification
+│   │
+│   ├── Pokémon
+│   │   ├── Organizer
+│   │   └── Judge
+│   │
+│   ├── Magic
+│   │   ├── Organizer
+│   │   └── Judge
+│   │
+│   └── Other Games
+│
+└── Contribution Verification
+
+    ├── Event Data
+    ├── Deck Data
+    ├── Articles
+    └── Corrections

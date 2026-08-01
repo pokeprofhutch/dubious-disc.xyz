@@ -1,0 +1,34 @@
+User Roles
+
+├── Player
+│   ├── Profile
+│   ├── Deck History
+│   ├── Tournament History
+│   └── Statistics
+│
+├── Organizer
+│   ├── Create Events
+│   ├── Manage Events
+│   ├── Submit Results
+│   └── Event History
+│
+├── Judge
+│   ├── Rules Verification
+│   ├── Event Support
+│   └── Rulings
+│
+├── Content Creator
+│   ├── Articles
+│   ├── Deck Guides
+│   └── Reports
+│
+├── Data Contributor
+│   ├── Submit Data
+│   ├── Corrections
+│   └── Archetype Suggestions
+│
+└── Staff
+    ├── Verification
+    ├── Moderation
+    ├── Data Management
+    └── Platform Administration

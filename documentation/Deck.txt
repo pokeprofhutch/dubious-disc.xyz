@@ -1,0 +1,48 @@
+Deck
+
+├── Identification
+│   ├── Deck Name
+│   ├── Game
+│   ├── Format
+│   ├── Archetype
+│   ├── Variant
+│   └── Date Created
+│
+├── Ownership
+│   ├── Player
+│   ├── Creator
+│   └── Team / Organization
+│
+├── Identity
+│   ├── Commander
+│   ├── Leader
+│   ├── Main Pokémon
+│   ├── Color Identity
+│   └── Game Specific Identity
+│
+├── Construction
+│   ├── Main Deck
+│   ├── Extra Deck
+│   ├── Side Deck
+│   └── Special Components
+│
+├── Current Decklist
+│   └── Active Version
+│
+├── Deck History
+│   ├── Previous Versions
+│   ├── Changes
+│   └── Tournament Versions
+│
+├── Relationships
+│   ├── Parent Deck
+│   ├── Derived Variants
+│   ├── Similar Decks
+│   └── Shared Cards
+│
+└── Competitive Data
+    ├── Events
+    ├── Placements
+    ├── Usage Rate
+    ├── Win Rate
+    └── Matchups

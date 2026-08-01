@@ -1,0 +1,67 @@
+AUTHENTICATION SYSTEM DESIGN
+==================================================
+AUTHENTICATION SYSTEM DESIGN
+==================================================
+
+Model:
+
+Hybrid Authentication
+
+
+Authentication Layer:
+
+External Provider
+
+Handles:
+
+├── Login
+├── Password Security
+├── Account Recovery
+└── Session Security
+
+
+Dubious Disc Database:
+
+Handles:
+
+├── Player Profiles
+├── Game Profiles
+├── Roles
+├── Organizer Status
+├── Judge Status
+└── Verification
+
+
+Account Structure:
+
+User Account
+
+↓
+
+Player Profiles
+
+↓
+
+Deck History
+
+↓
+
+Tournament Records
+
+
+Permission Roles:
+
+├── Player
+├── Organizer
+├── Judge
+├── Staff
+└── Administrator
+
+
+Decision:
+
+Authentication proves identity.
+
+Dubious Disc controls competitive identity.
+
+==================================================

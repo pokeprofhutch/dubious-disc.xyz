@@ -1,0 +1,63 @@
+DUBIOUS DISC DOCUMENTATION TREE
+==================================================
+DUBIOUS DISC DOCUMENTATION TREE
+==================================================
+
+
+01 — MASTER PLAN
+(Purpose / Vision)
+
+├── Why Dubious Disc exists
+├── Goals
+├── Core Systems
+├── Supported Games
+├── Launch Strategy
+└── Future Expansion
+
+
+02 — SYSTEM DESIGN
+(How the platform works)
+
+├── Tournament System
+├── Deck System
+├── Archetype System
+├── Game Profile System
+├── User System
+├── Verification System
+└── Statistics System
+
+
+03 — DATABASE DESIGN
+(How information is stored)
+
+├── Database Engine
+├── Tables
+├── Relationships
+├── Data Ownership
+├── History Tracking
+└── Statistics Storage
+
+
+04 — TECHNICAL BLUEPRINT
+(How the software is built)
+
+├── Technology Stack
+├── Frontend Architecture
+├── Backend Architecture
+├── API Structure
+├── Authentication
+├── Repository Structure
+└── Deployment
+
+
+05 — DEVELOPMENT ROADMAP
+(How it gets built)
+
+├── Alpha Scope
+├── Build Order
+├── Testing
+├── Launch Checklist
+└── Future Versions
+
+
+==================================================

@@ -1,0 +1,98 @@
+API FOUNDATION DESIGN
+==================================================
+API FOUNDATION DESIGN
+==================================================
+
+Purpose:
+
+Create communication layer between
+frontend and database.
+
+
+API Type:
+
+REST
+
+
+Version:
+
+/api/v1/
+
+
+Structure:
+
+Routes
+
+↓
+
+Controllers
+
+↓
+
+Services
+
+↓
+
+Database
+
+
+Core Routes:
+
+├── Authentication
+├── Players
+├── Decks
+├── Events
+├── Cards
+└── Formats
+
+
+Authentication:
+
+Provider Login
+
+↓
+
+Dubious Disc Account
+
+↓
+
+Permissions
+
+
+Roles:
+
+├── Player
+├── Organizer
+├── Judge
+├── Staff
+└── Administrator
+
+
+Documentation:
+
+OpenAPI / Swagger
+
+
+Response Format:
+
+Success:
+
+{
+ success:true,
+ data:{}
+}
+
+
+Error:
+
+{
+ success:false,
+ error:{}
+}
+
+
+Decision:
+
+Versioned REST API Foundation
+
+==================================================

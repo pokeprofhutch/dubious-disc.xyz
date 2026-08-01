@@ -1,0 +1,77 @@
+FRONTEND CONNECTION DESIGN
+==================================================
+FRONTEND CONNECTION DESIGN
+==================================================
+
+Alpha Frontend:
+
+HTML
+
++
+
+CSS
+
++
+
+JavaScript
+
+
+Communication:
+
+Frontend
+
+↓
+
+API Layer
+
+↓
+
+REST API
+
+↓
+
+Database
+
+
+Structure:
+
+frontend/
+
+├── pages/
+
+├── components/
+
+├── styles/
+
+├── api/
+
+└── assets/
+
+
+Public Pages:
+
+├── Home
+├── Games
+├── Formats
+├── Player Profiles
+├── Deck Pages
+└── Event Pages
+
+
+Development Strategy:
+
+Alpha:
+
+Vanilla JavaScript
+
+
+Future:
+
+React Migration
+
+
+Decision:
+
+Simple scalable frontend architecture.
+
+==================================================

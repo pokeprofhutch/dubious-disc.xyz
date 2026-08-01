@@ -1,0 +1,78 @@
+DATABASE MIGRATION SYSTEM
+==================================================
+DATABASE MIGRATION SYSTEM
+==================================================
+
+Purpose:
+
+Safely update database structure
+while preserving historical data.
+
+
+System:
+
+Prisma Migrations
+
++
+
+Raw SQL Migrations
+
+
+Normal Changes:
+
+Handled by Prisma
+
+Examples:
+
+├── New Tables
+├── New Fields
+├── Relationships
+└── Data Structure
+
+
+Advanced Changes:
+
+Handled by SQL
+
+Examples:
+
+├── Database Optimization
+├── Indexes
+├── Large Analytics Queries
+└── Performance Improvements
+
+
+Migration Workflow:
+
+Modify Schema
+
+↓
+
+Create Migration
+
+↓
+
+Test Locally
+
+↓
+
+Commit
+
+↓
+
+Deploy
+
+
+Rules:
+
+├── Never destroy history
+├── Always backup
+├── Test changes
+└── Use version control
+
+
+Decision:
+
+Hybrid Migration System
+
+==================================================

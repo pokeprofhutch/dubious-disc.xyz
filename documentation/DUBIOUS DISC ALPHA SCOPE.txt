@@ -1,0 +1,91 @@
+DUBIOUS DISC ALPHA SCOPE
+==================================================
+DUBIOUS DISC ALPHA SCOPE
+==================================================
+
+Purpose:
+
+Create the first functional competitive TCG
+database platform.
+
+
+Launch Focus:
+
+Game:
+
+Pokémon Trading Card Game
+
+
+Supported Formats:
+
+├── Standard
+├── Expanded
+├── Unlimited
+├── Gym Leader Challenge
+└── Aceless
+
+
+Core Systems:
+
+├── Accounts
+├── Roles
+├── Verification
+├── Card Database
+├── Deck Database
+├── Event Management
+├── Tournament Results
+├── Player Profiles
+└── Basic Statistics
+
+
+Core Workflow:
+
+Organizer Creates Event
+
+↓
+
+Players Register
+
+↓
+
+Decklists Submitted
+
+↓
+
+Tournament Completed
+
+↓
+
+Results Recorded
+
+↓
+
+Database Updates
+
+
+Future Expansion:
+
+├── One Piece
+├── Digimon
+├── Gundam
+├── Star Wars Unlimited
+├── Magic
+├── Yu-Gi-Oh!
+└── Union Arena
+
+
+Not Alpha:
+
+├── Mobile App
+├── Marketplace
+├── Collections
+├── Advanced AI
+└── Full Automation
+
+
+Alpha Goal:
+
+Prove the competitive database,
+organizer workflow, and historical tracking
+systems function.
+==================================================

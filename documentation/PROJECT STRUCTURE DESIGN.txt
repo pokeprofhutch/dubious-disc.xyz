@@ -1,0 +1,83 @@
+PROJECT STRUCTURE DESIGN
+==================================================
+PROJECT STRUCTURE DESIGN
+==================================================
+
+Repository:
+
+Single Monorepo
+
+
+Root:
+
+dubious-disc/
+
+
+Folders:
+
+frontend/
+
+Purpose:
+User interface
+
+
+backend/
+
+Purpose:
+API and application logic
+
+
+database/
+
+Purpose:
+Schema and migrations
+
+
+assets/
+
+Purpose:
+Images and static files
+
+
+documentation/
+
+Purpose:
+Project planning and technical records
+
+
+==================================================
+GIT STRUCTURE
+
+main
+
+Production
+
+
+development
+
+Active Development
+
+
+feature/*
+
+Individual Features
+
+
+==================================================
+DOCUMENTATION
+
+Stored internally:
+
+├── Database Design
+├── API Documentation
+├── Format Rules
+├── Technical Decisions
+└── Alpha Plan
+
+
+Decision:
+
+Organized monorepo designed for
+long-term expansion.
+
+==================================================

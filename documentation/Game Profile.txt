@@ -1,0 +1,45 @@
+Game Profile
+
+├── Basic Information
+│   ├── Name
+│   ├── Publisher
+│   ├── Release Date
+│   └── Supported Formats
+│
+├── Card System
+│   ├── Card Types
+│   ├── Rarity
+│   ├── Sets
+│   └── Special Cards
+│
+├── Deck Construction
+│   ├── Deck Size
+│   ├── Copy Limits
+│   ├── Identity Rules
+│   ├── Extra Components
+│   └── Restrictions
+│
+├── Competitive Rules
+│   ├── Win Conditions
+│   ├── Match Structure
+│   ├── Tournament Rules
+│   └── Tie Rules
+│
+├── Legality System
+│   ├── Rotation
+│   ├── Ban Lists
+│   ├── Restrictions
+│   └── Historical Changes
+│
+├── Formats
+│   ├── Format Rules
+│   ├── Card Pool
+│   ├── Legality
+│   └── Tournament Data
+│
+└── Statistics
+    ├── Meta Share
+    ├── Win Rate
+    ├── Matchups
+    ├── Top Cuts
+    └── Format History

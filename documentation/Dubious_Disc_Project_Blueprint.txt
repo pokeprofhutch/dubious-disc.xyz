@@ -1,0 +1,298 @@
+DUBIOUS DISC MASTER PLAN
+VERSION 1.1
+
+
+Purpose:
+Competitive TCG Infrastructure Platform
+
+
+Goal:
+Provide professional tools for organizers while
+creating a verified competitive database for players,
+decks, events, formats, and competitive history.
+
+
+==================================================
+FOUNDATION
+==================================================
+
+Dubious Disc connects:
+
+├── Organizers
+├── Players
+├── Deck Data
+├── Card Data
+├── Tournament Data
+├── Statistics
+├── Competitive History
+└── Verified Competitive Identity
+
+
+==================================================
+CORE SYSTEMS
+==================================================
+
+
+1. Tournament Data System
+
+Purpose:
+
+Create the most complete competitive record system
+possible.
+
+
+Data Sources:
+
+├── Existing Data Import
+│
+│   ├── Official Sources
+│   ├── API Integrations
+│   ├── Community Databases
+│   └── Historical Imports
+│
+├── Organizer Created Data
+│
+│   ├── Event Creation
+│   ├── Registration
+│   ├── Decklists
+│   ├── Pairings
+│   ├── Results
+│   └── Publishing
+│
+├── Player Submitted Data
+│
+└── Verified Public Database
+
+
+Verification:
+
+├── Official
+├── Organizer
+├── Community
+└── Staff
+
+
+==================================================
+DECK SYSTEM
+==================================================
+
+Deck
+
+├── Game
+├── Format
+├── Player
+├── Archetype
+├── Variant
+├── Current Decklist
+├── Version History
+├── Related Decks
+└── Tournament Results
+
+
+Rules:
+
+├── Latest version displayed
+├── Historical versions preserved
+├── Player ownership maintained
+├── Archetype identity shared
+└── Variants evolve from data
+
+
+==================================================
+ARCHETYPE SYSTEM
+==================================================
+
+Archetype
+
+├── Name
+├── Game
+├── Format
+├── Core Cards
+├── Strategy
+├── Variants
+├── History
+└── Statistics
+
+
+Rules:
+
+├── Hybrid creation
+├── Community suggestions
+├── Automated assistance
+├── Staff approval
+└── Historical preservation
+
+
+==================================================
+GAME PROFILE SYSTEM
+==================================================
+
+Every Game Contains:
+
+├── Card System
+├── Deck Rules
+├── Format Rules
+├── Legality
+├── Rotation
+├── Restrictions
+└── Statistics
+
+
+Purpose:
+
+Allow future TCG expansion without rebuilding.
+
+
+==================================================
+USER SYSTEM
+==================================================
+
+Roles:
+
+├── Player
+├── Organizer
+├── Judge
+├── Content Creator
+├── Data Contributor
+└── Staff
+
+
+Verification:
+
+├── Account Verification
+├── Game Verification
+├── Contribution Verification
+└── Public Badges
+
+
+Rules:
+
+├── Multiple roles allowed
+├── Verification is game specific
+└── Badges are public
+
+
+==================================================
+LAUNCH PLAN
+==================================================
+
+Phase 1:
+
+Pokémon TCG + Aceless
+
+
+Systems:
+
+├── Accounts
+├── Player Profiles
+├── Organizer Tools
+├── Events
+├── Deck Database
+├── Card Database
+├── Verification
+└── Statistics
+
+
+Aceless Academy:
+
+Information Platform
+
+├── Rules
+├── Guides
+├── Learning Resources
+└── Format Information
+
+
+Dubious Disc:
+
+Competitive Platform
+
+├── Events
+├── Decks
+├── Players
+├── Results
+└── Analytics
+
+
+==================================================
+FUTURE EXPANSION
+==================================================
+
+Games:
+
+├── One Piece
+├── Digimon
+├── Gundam
+├── Star Wars Unlimited
+├── Magic
+├── Yu-Gi-Oh!
+└── Union Arena
+
+
+==================================================
+NOT INCLUDED
+==================================================
+
+├── Marketplace
+├── Collection Tracking
+├── Trading System
+└── Inventory Management
+
+
+==================================================
+TECHNICAL FOUNDATION
+==================================================
+
+Frontend:
+
+HTML
+CSS
+JavaScript
+
+
+Backend:
+
+Node.js
+Express
+
+
+Database:
+
+PostgreSQL
+
+
+Database Management:
+
+Prisma ORM
++
+Raw SQL
+
+
+API:
+
+REST API
+
+
+Architecture:
+
+Frontend
+
+↓
+
+Backend API
+
+↓
+
+Database
+
+↓
+
+File Storage
+
+
+Repository:
+
+GitHub Monorepo
+
+
+==================================================

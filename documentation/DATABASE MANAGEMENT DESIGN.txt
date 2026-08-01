@@ -1,0 +1,65 @@
+DATABASE MANAGEMENT DESIGN
+==================================================
+DATABASE MANAGEMENT DESIGN
+==================================================
+
+Database:
+
+PostgreSQL
+
+
+Management:
+
+Prisma ORM
+
++
+
+Raw SQL
+
+
+Purpose:
+
+ORM handles:
+
+├── Users
+├── Profiles
+├── Decks
+├── Events
+├── Verification
+└── Normal Operations
+
+
+Raw SQL handles:
+
+├── Analytics
+├── Statistics
+├── Meta Reports
+├── Matchup Analysis
+└── Historical Queries
+
+
+Backend Structure:
+
+backend/
+
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+
+├── database/
+│   └── raw_queries/
+
+├── routes/
+
+├── controllers/
+
+├── models/
+
+└── server.js
+
+
+Decision:
+
+Hybrid Database Access
+
+==================================================

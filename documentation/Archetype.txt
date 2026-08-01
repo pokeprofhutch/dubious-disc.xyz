@@ -1,0 +1,31 @@
+Archetype
+
+├── Identification
+│   ├── Name
+│   ├── Game
+│   ├── Format
+│   └── Status
+│
+├── Identity
+│   ├── Core Cards
+│   ├── Strategy
+│   ├── Main Identity
+│   └── Supporting Package
+│
+├── Variants
+│   ├── Established Variants
+│   ├── Emerging Variants
+│   └── Historical Variants
+│
+├── Analysis
+│   ├── Similar Decks
+│   ├── Popularity
+│   ├── Win Rate
+│   ├── Matchups
+│   └── Tournament Performance
+│
+└── History
+    ├── First Appearance
+    ├── Peak Performance
+    ├── Rotation Impact
+    └── Archived Data

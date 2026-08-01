@@ -1,0 +1,697 @@
+DUBIOUS DISC DEVELOPMENT STANDARDS
+VERSION 1.0
+==================================================
+DUBIOUS DISC DEVELOPMENT STANDARDS
+VERSION 1.0
+==================================================
+
+Purpose
+
+This document defines the development standards for
+the Dubious Disc project.
+
+Goals
+
+├── Maintain consistency
+├── Improve readability
+├── Simplify collaboration
+├── Reduce technical debt
+├── Improve maintainability
+└── Support long-term expansion
+
+These standards apply to every file, database table,
+API endpoint, script, and future feature.
+
+
+==================================================
+1. PROJECT STRUCTURE
+==================================================
+
+Repository
+
+dubious-disc/
+
+├── frontend/
+│
+├── backend/
+│
+├── documentation/
+│
+├── database/
+│
+├── scripts/
+│
+├── assets/
+│
+├── README.md
+│
+├── LICENSE
+│
+└── .gitignore
+
+
+Folder Responsibilities
+
+frontend/
+
+Purpose:
+
+Everything the public website uses.
+
+Contains:
+
+├── HTML
+├── CSS
+├── JavaScript
+├── Components
+├── Images
+└── Icons
+
+
+backend/
+
+Purpose:
+
+Everything server-side.
+
+Contains:
+
+├── API
+├── Controllers
+├── Services
+├── Middleware
+├── Database
+├── Authentication
+└── Business Logic
+
+
+documentation/
+
+Purpose:
+
+Project documentation only.
+
+Contains:
+
+├── Master Plan
+├── System Design
+├── Database Design
+├── Technical Blueprint
+├── Development Roadmap
+└── Standards
+
+
+database/
+
+Purpose:
+
+Database resources.
+
+Contains:
+
+├── ER Diagrams
+├── Import Files
+├── Export Files
+├── SQL Utilities
+└── Database Notes
+
+
+scripts/
+
+Purpose:
+
+Automation.
+
+Contains:
+
+├── Import Scripts
+├── Export Scripts
+├── Maintenance Scripts
+├── Data Cleanup
+└── Batch Processing
+
+
+assets/
+
+Purpose:
+
+Project assets.
+
+Contains:
+
+├── Logos
+├── Branding
+├── Screenshots
+├── Mockups
+└── Shared Images
+
+
+==================================================
+2. FILE NAMING
+==================================================
+
+Folders
+
+Always:
+
+lowercase
+
+Examples:
+
+frontend
+
+backend
+
+database
+
+
+Files
+
+Use:
+
+kebab-case
+
+Examples:
+
+player-profile.js
+
+deck-history.js
+
+event-results.js
+
+pokemon-import.js
+
+Never:
+
+PlayerProfile.js
+
+playerProfile.js
+
+Player_Profile.js
+
+
+==================================================
+3. DATABASE NAMING
+==================================================
+
+Tables
+
+Use:
+
+plural
+
+snake_case
+
+Examples:
+
+users
+
+player_profiles
+
+deck_versions
+
+event_players
+
+
+Columns
+
+Use:
+
+snake_case
+
+Examples:
+
+created_at
+
+updated_at
+
+player_id
+
+format_id
+
+event_date
+
+Never:
+
+PlayerID
+
+PlayerId
+
+playerID
+
+
+==================================================
+4. JAVASCRIPT STANDARDS
+==================================================
+
+Variables
+
+camelCase
+
+Examples:
+
+playerName
+
+deckHistory
+
+eventResults
+
+currentFormat
+
+
+Constants
+
+UPPER_CASE
+
+Examples:
+
+MAX_DECK_SIZE
+
+DEFAULT_PAGE_SIZE
+
+API_VERSION
+
+
+Functions
+
+camelCase
+
+Examples:
+
+createDeck()
+
+updatePlayer()
+
+calculateStatistics()
+
+
+Classes
+
+PascalCase
+
+Examples:
+
+PlayerController
+
+DeckService
+
+StatisticsEngine
+
+TournamentImporter
+
+
+==================================================
+5. CSS STANDARDS
+==================================================
+
+Classes
+
+kebab-case
+
+Examples:
+
+player-card
+
+deck-grid
+
+navigation-menu
+
+event-table
+
+
+Avoid:
+
+CamelCase
+
+PascalCase
+
+
+==================================================
+6. HTML STANDARDS
+==================================================
+
+Semantic HTML whenever possible.
+
+Use:
+
+header
+
+main
+
+section
+
+article
+
+footer
+
+nav
+
+aside
+
+Avoid unnecessary div nesting.
+
+
+==================================================
+7. GIT STANDARDS
+==================================================
+
+Branches
+
+main
+
+↓
+
+development
+
+↓
+
+feature/*
+
+
+Examples
+
+feature/auth
+
+feature/decks
+
+feature/events
+
+feature/cards
+
+feature/statistics
+
+
+Commit Messages
+
+Good
+
+Add player profile system
+
+Create event database
+
+Implement deck history
+
+Fix archetype search
+
+
+Avoid
+
+update
+
+changes
+
+stuff
+
+fix
+
+asdf
+
+
+Commit Often
+
+One completed feature
+
+↓
+
+One commit
+
+
+==================================================
+8. API STANDARDS
+==================================================
+
+REST API
+
+Versioning
+
+/api/v1/
+
+
+Plural Resources
+
+/api/v1/players
+
+/api/v1/decks
+
+/api/v1/events
+
+/api/v1/cards
+
+/api/v1/formats
+
+
+Use HTTP Methods Properly
+
+GET
+
+Retrieve data
+
+POST
+
+Create data
+
+PUT
+
+Replace
+
+PATCH
+
+Update
+
+DELETE
+
+Soft delete
+
+
+JSON Responses
+
+Consistent format
+
+Success
+
+{
+  success,
+  data
+}
+
+Error
+
+{
+  success,
+  error
+}
+
+
+==================================================
+9. DATABASE STANDARDS
+==================================================
+
+Primary Keys
+
+UUID
+
+
+Relationships
+
+Foreign Keys
+
+
+Deletes
+
+Soft Delete
+
+
+History
+
+Never overwrite:
+
+Tournament Results
+
+Deck Versions
+
+Match Results
+
+Historical Statistics
+
+
+Timestamps
+
+Use
+
+created_at
+
+updated_at
+
+deleted_at
+
+when appropriate.
+
+
+==================================================
+10. DOCUMENTATION STANDARDS
+==================================================
+
+Every Major System Documents
+
+Purpose
+
+Features
+
+Database Tables
+
+API Routes
+
+Future Expansion
+
+Known Limitations
+
+
+Documentation updates occur alongside code changes.
+
+
+==================================================
+11. CODE ORGANIZATION
+==================================================
+
+Controllers
+
+Receive requests.
+
+Services
+
+Business logic.
+
+Routes
+
+Define endpoints.
+
+Middleware
+
+Authentication
+
+Validation
+
+Permissions
+
+Utilities
+
+Reusable helper functions.
+
+
+==================================================
+12. DEVELOPMENT PHILOSOPHY
+==================================================
+
+Before writing code ask:
+
+1.
+
+Can this support multiple games?
+
+2.
+
+Can this scale?
+
+3.
+
+Does it preserve history?
+
+4.
+
+Does it follow the database design?
+
+5.
+
+Does it follow API standards?
+
+6.
+
+Can future developers understand it?
+
+If the answer is "No"
+
+↓
+
+Redesign before coding.
+
+
+==================================================
+13. PERFORMANCE STANDARDS
+==================================================
+
+Prefer
+
+Readable code
+
+over
+
+Clever code.
+
+
+Avoid duplicate logic.
+
+Reuse components.
+
+Optimize only when necessary.
+
+Use indexes before adding complexity.
+
+
+==================================================
+14. SECURITY STANDARDS
+==================================================
+
+Never trust client input.
+
+Validate everything.
+
+Escape database input.
+
+Hash passwords.
+
+Never expose secrets.
+
+Store configuration in environment variables.
+
+Use HTTPS in production.
+
+Keep dependencies updated.
+
+
+==================================================
+15. PROJECT PHILOSOPHY
+==================================================
+
+Dubious Disc is designed as:
+
+A professional competitive TCG infrastructure
+platform.
+
+Every feature should satisfy:
+
+✓ Professional
+
+✓ Maintainable
+
+✓ Expandable
+
+✓ Documented
+
+✓ Historically Accurate
+
+✓ Multi-Game Ready
+
+
+==================================================
+VERSION CONTROL
+==================================================
+
+Current Version
+
+Development Standards v1.0
+
+Applies To
+
+All current and future Dubious Disc development.
+
+==================================================

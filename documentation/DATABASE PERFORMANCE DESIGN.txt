@@ -1,0 +1,73 @@
+DATABASE PERFORMANCE DESIGN
+==================================================
+DATABASE PERFORMANCE DESIGN
+==================================================
+
+Primary Keys:
+
+UUID
+
+
+Data Preservation:
+
+Soft Deletes
+
+
+Historical Data:
+
+Never overwritten
+
+
+Indexes:
+
+Users:
+
+├── Username
+└── Email
+
+
+Players:
+
+├── Display Name
+└── Country
+
+
+Decks:
+
+├── Player
+├── Game
+├── Format
+└── Archetype
+
+
+Events:
+
+├── Game
+├── Format
+├── Organizer
+└── Date
+
+
+Matches:
+
+├── Event
+├── Players
+└── Winner
+
+
+Statistics:
+
+Calculated and stored.
+
+
+Imports:
+
+Tracked by source.
+
+
+Goal:
+
+Support millions of competitive records
+while preserving history.
+
+==================================================

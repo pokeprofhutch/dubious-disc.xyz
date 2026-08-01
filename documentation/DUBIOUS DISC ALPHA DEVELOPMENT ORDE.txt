@@ -1,0 +1,91 @@
+DUBIOUS DISC ALPHA DEVELOPMENT ORDER
+==================================================
+DUBIOUS DISC ALPHA DEVELOPMENT ORDER
+==================================================
+
+Phase 1:
+Foundation
+
+├── GitHub
+├── Node.js
+├── Express
+├── PostgreSQL
+└── Prisma
+
+
+Phase 2:
+Database Core
+
+├── Users
+├── Roles
+├── Profiles
+├── Games
+├── Formats
+├── Cards
+└── Sets
+
+
+Phase 3:
+Authentication
+
+├── Accounts
+├── Login
+└── Permissions
+
+
+Phase 4:
+Pokémon Data
+
+├── Sets
+├── Cards
+└── Legality
+
+
+Phase 5:
+Deck System
+
+├── Deck Creation
+├── Deck Versions
+└── Deck History
+
+
+Phase 6:
+Event System
+
+├── Events
+├── Players
+├── Decklists
+└── Registration
+
+
+Phase 7:
+Results
+
+├── Standings
+├── Placements
+└── Match Results
+
+
+Phase 8:
+Statistics
+
+├── Deck Data
+├── Player Data
+├── Format Data
+└── Meta Data
+
+
+Phase 9:
+Public Website
+
+
+Phase 10:
+Alpha Launch
+
+
+Goal:
+
+Create a functioning competitive TCG
+database platform.
+
+==================================================

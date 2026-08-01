@@ -1,0 +1,43 @@
+Dubious Disc Development Order
+
+Phase 1: Planning (current)
+│
+├── Purpose
+├── Data Model
+├── User Roles
+├── Workflows
+├── Permissions
+└── Launch Scope
+
+Phase 2: Database Design
+│
+├── Games
+├── Formats
+├── Cards
+├── Decks
+├── Players
+├── Events
+└── Results
+
+Phase 3: Backend
+│
+├── Authentication
+├── Database
+├── API
+├── Import Systems
+└── Organizer Tools
+
+Phase 4: Front End
+│
+├── Public Pages
+├── Player Profiles
+├── Deck Pages
+├── Event Pages
+└── Analytics
+
+Phase 5: Expansion
+│
+├── More TCGs
+├── Automation
+├── Advanced Analytics
+└── Mobile App

@@ -1,0 +1,353 @@
+DUBIOUS DISC MASTER BLUEPRINT
+VERSION 1.0
+==================================================
+DUBIOUS DISC MASTER BLUEPRINT
+VERSION 1.0
+==================================================
+
+
+PART 1 — PLATFORM DESIGN
+==================================================
+
+1. Project Purpose
+
+Dubious Disc
+
+Competitive TCG database and tournament
+management platform.
+
+
+Goals:
+
+├── Professional organizer tools
+├── Competitive history archive
+├── Player profiles
+├── Deck tracking
+├── Tournament records
+├── Format tracking
+└── Multi-game expansion
+
+
+==================================================
+2. Supported Games & Formats
+==================================================
+
+Magic: The Gathering
+
+├── Commander
+├── Standard
+├── Modern
+└── Pauper
+
+
+Pokémon Trading Card Game
+
+├── Standard
+├── Expanded
+├── Unlimited
+├── Gym Leader Challenge
+└── Aceless
+
+    ├── Aceless Standard
+    ├── Aceless Silver
+    └── Aceless Expanded
+
+
+Yu-Gi-Oh!
+
+├── Advanced Format
+└── GENESYS
+
+
+Star Wars Unlimited
+
+├── Premier
+└── Twin Suns
+
+
+Bandai Games
+
+├── One Piece Card Game
+├── Gundam Card Game
+├── Digimon Card Game
+└── Union Arena
+
+
+==================================================
+3. Universal Data Structure
+==================================================
+
+Game
+
+↓
+
+Format
+
+├── Ruleset
+├── Card Pool
+├── Rotation
+├── Ban/Restriction Rules
+└── Tournament Data
+
+
+Cards
+
+├── Card Data
+├── Sets
+├── Rarity
+└── Tags
+
+
+Decks
+
+├── Player
+├── Archetype
+├── Variant
+├── Format
+├── Date Created
+└── Card List
+
+
+Events
+
+├── Tournament
+├── Organizer
+├── Location
+├── Date
+├── Format
+└── Results
+
+
+Statistics
+
+├── Popularity
+├── Win Rate
+├── Matchups
+├── Top Cuts
+└── Format History
+
+
+==================================================
+PART 2 — DATABASE ARCHITECTURE
+==================================================
+
+Database:
+
+PostgreSQL
+
+
+Account Model:
+
+Hybrid Account System
+
+
+Data Ownership:
+
+Shared Ownership Model
+
+
+Deck Model:
+
+Hybrid Deck Ownership
+
+Player Decks
+
++
+
+Tournament Deck Records
+
+
+Statistics:
+
+Hybrid Calculation System
+
+Stored Statistics
+
++
+
+Raw Competitive Data
+
+
+API:
+
+REST API
+
+
+Imports:
+
+Hybrid Import System
+
+
+Deployment:
+
+Separated Architecture
+
+
+Frontend
+
+↓
+
+Backend API
+
+↓
+
+Database
+
+↓
+
+File Storage
+
+
+==================================================
+PART 3 — TECHNICAL STACK
+==================================================
+
+Frontend:
+
+HTML
+
+CSS
+
+JavaScript
+
+
+Future:
+
+React migration possible
+
+
+Backend:
+
+Node.js
+
+Express
+
+
+Database:
+
+PostgreSQL
+
+
+Database Management:
+
+Prisma ORM
+
++
+
+Raw SQL
+
+
+Authentication:
+
+Hybrid Authentication
+
+External Login Provider
+
++
+
+Dubious Disc Identity System
+
+
+Version Control:
+
+GitHub
+
+
+Repository:
+
+Monorepo
+
+
+==================================================
+PART 4 — DATABASE STRUCTURE
+==================================================
+
+Core Tables:
+
+├── users
+├── roles
+├── player_profiles
+├── games
+├── formats
+├── cards
+├── sets
+├── decks
+├── deck_versions
+├── deck_cards
+├── events
+├── event_players
+├── event_decks
+├── results
+└── statistics
+
+
+==================================================
+PART 5 — API STRUCTURE
+==================================================
+
+API Version:
+
+/api/v1/
+
+
+Routes:
+
+├── Authentication
+├── Players
+├── Decks
+├── Cards
+├── Events
+├── Formats
+└── Statistics
+
+
+==================================================
+PART 6 — ALPHA DEVELOPMENT ORDER
+==================================================
+
+1. Environment Setup
+
+2. Database Creation
+
+3. Authentication
+
+4. Pokémon Data Import
+
+5. Deck System
+
+6. Event System
+
+7. Results System
+
+8. Statistics
+
+9. Public Website
+
+10. Alpha Launch
+
+
+==================================================
+ALPHA GOAL
+==================================================
+
+A working Pokémon TCG competitive database
+with:
+
+✓ Player Profiles
+
+✓ Deck History
+
+✓ Tournament Records
+
+✓ Organizer Workflow
+
+✓ Format Tracking
+
+✓ Basic Statistics
+
+
+Future Expansion:
+
+Additional TCG platforms.
+
+==================================================

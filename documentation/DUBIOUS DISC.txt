@@ -1,0 +1,293 @@
+DUBIOUS DISC
+Competitive TCG Infrastructure Platform
+
+
+==================================================
+CORE PURPOSE
+==================================================
+
+Dubious Disc
+
+Goal:
+
+Create a professional competitive TCG ecosystem connecting:
+
+├── Tournament Organizers
+├── Players
+├── Deck Data
+├── Card Data
+├── Competitive History
+└── Analytics
+
+
+==================================================
+TOURNAMENT DATA SYSTEM
+==================================================
+
+Tournament Data
+
+├── Existing Data Import
+│   ├── Official Sources
+│   ├── API Integrations
+│   ├── Community Databases
+│   └── Historical Data Import
+│
+├── Organizer Data Creation
+│   ├── Create Event
+│   ├── Select Game
+│   ├── Select Format
+│   ├── Registration
+│   ├── Player Management
+│   ├── Decklist Collection
+│   ├── Deck Validation
+│   ├── Pairings
+│   ├── Round Results
+│   ├── Standings
+│   ├── Top Cut Management
+│   └── Publish Results
+│
+├── Player Submitted Data
+│   ├── Deck Submission
+│   ├── Tournament History
+│   ├── Match Records
+│   └── Community Contributions
+│
+├── Verification System
+│   ├── Official Verified
+│   ├── Organizer Verified
+│   ├── Community Verified
+│   ├── Staff Verified
+│   └── Pending Review
+│
+└── Public Competitive Record
+    ├── Events
+    ├── Decklists
+    ├── Players
+    ├── Results
+    └── Statistics
+
+
+==================================================
+ORGANIZER PLATFORM
+==================================================
+
+Organizer Dashboard
+
+├── Organizer Profile
+│   ├── Organization Name
+│   ├── Verification Status
+│   ├── Event History
+│   └── Reputation
+│
+├── Event Creation
+│   ├── Event Name
+│   ├── Game
+│   ├── Format
+│   ├── Location
+│   ├── Date
+│   ├── Rules
+│   └── Registration Settings
+│
+├── Tournament Management
+│   ├── Player Registration
+│   ├── Check-In
+│   ├── Decklist Collection
+│   ├── Deck Checks
+│   ├── Pairings
+│   ├── Results Entry
+│   ├── Standings
+│   └── Final Results
+│
+└── Event Archive
+    ├── Published Results
+    ├── Historical Data
+    └── Statistics
+
+
+==================================================
+GAME DATABASE
+==================================================
+
+Games
+
+├── Magic: The Gathering
+│   ├── Commander
+│   ├── Standard
+│   ├── Modern
+│   └── Pauper
+│
+├── Pokémon Trading Card Game
+│   ├── Standard
+│   ├── Expanded
+│   ├── Unlimited
+│   ├── Gym Leader Challenge
+│   └── Aceless
+│
+├── Yu-Gi-Oh!
+│   ├── Advanced
+│   └── GENESYS
+│
+├── Star Wars: Unlimited
+│   ├── Premier
+│   └── Twin Suns
+│
+├── One Piece Card Game
+│   └── Constructed
+│
+├── Gundam Card Game
+│   └── Constructed
+│
+├── Digimon Card Game
+│   └── Constructed
+│
+└── Union Arena
+    └── Constructed
+
+
+==================================================
+FORMAT SYSTEM
+==================================================
+
+Format
+
+├── Ruleset
+├── Card Pool
+├── Rotation
+├── Ban / Restriction Rules
+├── Deck Construction Rules
+└── Tournament Legality
+
+
+==================================================
+CARD DATABASE
+==================================================
+
+Cards
+
+├── Card Data
+├── Sets
+├── Release Dates
+├── Rarity
+├── Tags
+├── Mechanics
+└── Legality History
+
+
+==================================================
+DECK DATABASE
+==================================================
+
+Decks
+
+├── Game
+├── Format
+├── Player
+├── Archetype
+├── Variant
+├── Card List
+├── Date Created
+├── Deck History
+└── Tournament Results
+
+
+==================================================
+PLAYER DATABASE
+==================================================
+
+Players
+
+├── Profile
+├── Region
+├── Games Played
+├── Tournament History
+├── Deck History
+├── Placements
+├── Achievements
+└── Competitive Statistics
+
+
+==================================================
+EVENT DATABASE
+==================================================
+
+Events
+
+├── Tournament
+├── Organizer
+├── Game
+├── Format
+├── Location
+├── Date
+├── Attendance
+├── Rules
+├── Rounds
+├── Cut Structure
+└── Results
+
+
+==================================================
+ANALYTICS SYSTEM
+==================================================
+
+Statistics
+
+├── Deck Popularity
+├── Win Rate
+├── Matchups
+├── Top Cuts
+├── Meta Trends
+├── Format History
+├── Player Performance
+└── Tournament Analysis
+
+
+==================================================
+CONTENT SYSTEM
+==================================================
+
+Content
+
+├── Deck Guides
+├── Format Guides
+├── Meta Reports
+├── Tournament Reports
+├── Strategy Articles
+└── News
+
+
+==================================================
+DATA SOURCES
+==================================================
+
+Sources
+
+├── Official Data
+├── API Data
+├── Organizer Submitted Data
+├── Player Submitted Data
+├── Community Data
+└── Staff Verified Data
+
+
+==================================================
+PROJECT IDENTITY
+==================================================
+
+Dubious Disc is:
+
+A professional competitive TCG platform focused on:
+
+├── Running Events
+├── Recording Results
+├── Building Player Histories
+├── Tracking Deck Evolution
+├── Analyzing Metagames
+└── Preserving Competitive History
+
+
+Not Included:
+
+├── Card Marketplace
+├── Collection Tracking
+├── Trading Platform
+└── Inventory Management

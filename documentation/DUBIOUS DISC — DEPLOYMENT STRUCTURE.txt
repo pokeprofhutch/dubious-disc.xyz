@@ -1,0 +1,266 @@
+DUBIOUS DISC — DEPLOYMENT STRUCTURE
+==================================================
+DUBIOUS DISC — DEPLOYMENT STRUCTURE
+==================================================
+
+Purpose:
+Define where each part of Dubious Disc runs and how
+the systems communicate.
+
+
+==================================================
+APPLICATION ARCHITECTURE
+==================================================
+
+Users
+
+↓
+
+Frontend Website
+
+↓
+
+REST API
+
+↓
+
+Backend Application
+
+↓
+
+PostgreSQL Database
+
+
+==================================================
+FRONTEND
+==================================================
+
+Purpose:
+User-facing interface.
+
+Handles:
+
+├── Home Page
+├── Player Profiles
+├── Deck Pages
+├── Event Pages
+├── Search
+├── Statistics Display
+└── Public Information
+
+
+Possible Technologies:
+
+├── HTML
+├── CSS
+├── JavaScript
+├── React (future option)
+└── Next.js (future option)
+
+
+==================================================
+BACKEND
+==================================================
+
+Purpose:
+Application logic and communication layer.
+
+Handles:
+
+├── Authentication
+├── User Permissions
+├── API Requests
+├── Data Validation
+├── Imports
+├── Statistics Processing
+└── Database Communication
+
+
+Possible Technologies:
+
+├── Node.js
+├── Python
+├── Java
+└── Go
+
+
+==================================================
+DATABASE
+==================================================
+
+Technology:
+
+PostgreSQL
+
+
+Stores:
+
+├── Users
+├── Player Profiles
+├── Games
+├── Formats
+├── Cards
+├── Decks
+├── Events
+├── Results
+└── Statistics
+
+
+==================================================
+FILE STORAGE
+==================================================
+
+Purpose:
+Store large files separately from database.
+
+Stores:
+
+├── Pokémon Sprites
+├── Card Images
+├── Event Images
+├── User Uploads
+└── Exports
+
+
+Database stores:
+
+File references only
+
+
+==================================================
+DEVELOPMENT ENVIRONMENT
+==================================================
+
+Local Computer
+
+Contains:
+
+├── Source Code
+├── Frontend
+├── Backend
+├── Local PostgreSQL Database
+└── Test Data
+
+
+==================================================
+TEST ENVIRONMENT
+==================================================
+
+Purpose:
+
+Safe testing before public release.
+
+
+Used for:
+
+├── Feature Testing
+├── Database Changes
+├── Import Testing
+└── Bug Fixes
+
+
+==================================================
+PRODUCTION ENVIRONMENT
+==================================================
+
+Public Platform:
+
+dubious-disc.xyz
+
+
+Structure:
+
+Users
+
+↓
+
+Frontend Server
+
+↓
+
+Backend Server
+
+↓
+
+PostgreSQL Database
+
+↓
+
+File Storage
+
+
+==================================================
+VERSION CONTROL
+==================================================
+
+GitHub
+
+Used for:
+
+├── Code History
+├── Backups
+├── Branch Testing
+└── Releases
+
+
+==================================================
+SECURITY REQUIREMENTS
+==================================================
+
+Required:
+
+├── HTTPS
+├── Password Hashing
+├── API Authentication
+├── Permission Controls
+├── Input Validation
+└── Database Backups
+
+
+==================================================
+BACKUP SYSTEM
+==================================================
+
+Database:
+
+├── Daily Backup
+├── Weekly Full Backup
+└── Pre-update Snapshot
+
+
+==================================================
+DEPLOYMENT DECISION
+==================================================
+
+Final:
+
+Separated Architecture
+
+Frontend
+    ↓
+Backend API
+    ↓
+PostgreSQL
+    ↓
+File Storage
+
+
+==================================================
+ALPHA STACK TARGET
+==================================================
+
+Domain:
+dubious-disc.xyz
+
+Database:
+PostgreSQL
+
+API:
+REST
+
+Architecture:
+Frontend + Backend + Database Separation
+
+Goal:
+Scalable foundation for future TCG expansion
+==================================================

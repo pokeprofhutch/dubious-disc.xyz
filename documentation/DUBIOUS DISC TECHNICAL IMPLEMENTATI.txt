@@ -1,0 +1,96 @@
+DUBIOUS DISC TECHNICAL IMPLEMENTATION PLAN
+==================================================
+DUBIOUS DISC TECHNICAL IMPLEMENTATION PLAN
+==================================================
+
+STACK
+
+Frontend:
+
+├── HTML
+├── CSS
+└── JavaScript
+
+
+Backend:
+
+├── Node.js
+└── Express
+
+
+Database:
+
+└── PostgreSQL
+
+
+API:
+
+└── REST
+
+
+Version Control:
+
+└── GitHub
+
+
+==================================================
+BACKEND STRUCTURE
+
+backend/
+
+├── server.js
+
+├── config/
+│   └── database.js
+
+├── routes/
+
+├── controllers/
+
+├── models/
+
+├── middleware/
+
+└── utils/
+
+
+==================================================
+DEVELOPMENT FLOW
+
+Frontend
+
+↓
+
+REST API
+
+↓
+
+Express Backend
+
+↓
+
+PostgreSQL Database
+
+
+==================================================
+FIRST MILESTONE
+
+Create working connection:
+
+Browser
+
+↓
+
+Backend
+
+↓
+
+Database
+
+
+Goal:
+
+Confirm Dubious Disc application
+can communicate end-to-end.
+
+==================================================
