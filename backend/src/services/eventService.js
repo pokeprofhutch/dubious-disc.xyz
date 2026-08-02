@@ -30,7 +30,8 @@ async function createEvent(data) {
       state: data.state,
       country: data.country,
 
-      status: data.status || "Draft"
+      status: data.status || "Draft",
+maxPlayers: data.maxPlayers || null
     }
   });
 }
@@ -57,7 +58,8 @@ async function updateEvent(id, data) {
       state: data.state,
       country: data.country,
 
-      status: data.status
+      status: data.status,
+maxPlayers: data.maxPlayers
     }
   });
 }

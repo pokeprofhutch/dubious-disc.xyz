@@ -86,6 +86,7 @@ model Verification {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 model Event {
   id String @id @default(uuid())
 
@@ -105,16 +106,18 @@ model Event {
   country String?
 
   status String @default("Draft")
+  maxPlayers Int?
 
-    game Game @relation(fields: [gameId], references: [id])
+  game Game @relation(fields: [gameId], references: [id])
 
   organizer User @relation(fields: [organizerId], references: [id])
 
-registrations EventRegistration[]
+  registrations EventRegistration[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 model EventRegistration {
   id String @id @default(uuid())
 
