@@ -1,0 +1,275 @@
+# Dubious Disc Database Architecture
+
+## Identity & Permission System
+
+**Status:** Complete
+**Version:** 1.0
+**Completed:** August 2, 2026
+
+---
+
+# Overview
+
+The Dubious Disc identity system provides the foundation for user accounts, permissions, and platform access.
+
+The system is designed around a single user identity with flexible role assignments rather than separate account types.
+
+A single user can participate in multiple areas of the platform:
+
+* Player
+* Organizer
+* Judge
+* Staff
+* Content Creator
+* Data Contributor
+* Administrator
+
+This prevents duplicate accounts and allows users to grow into different roles over time.
+
+---
+
+# Database Structure
+
+## User
+
+**Purpose:**
+
+The central identity record for every Dubious Disc account.
+
+All user activity on the platform will connect back to this table.
+
+Examples:
+
+* Player accounts
+* Organizers
+* Judges
+* Staff members
+* Contributors
+
+---
+
+## Game
+
+**Purpose:**
+
+Defines supported trading card games.
+
+Dubious Disc is designed as a multi-game platform, so game information is separated from player and tournament data.
+
+Examples:
+
+* Pokémon Trading Card Game
+* Magic: The Gathering
+* One Piece Card Game
+* Digimon Card Game
+
+Future systems will connect formats, events, cards, and statistics to games.
+
+---
+
+## Role
+
+**Purpose:**
+
+Stores the available permission and identity categories within Dubious Disc.
+
+Roles are reusable definitions and are not assigned directly inside the User table.
+
+Current default roles:
+
+| Role             | Purpose                              |
+| ---------------- | ------------------------------------ |
+| Player           | Competitive participant              |
+| Organizer        | Tournament organizer                 |
+| Judge            | Rules official or event judge        |
+| Content Creator  | Creates guides, articles, or media   |
+| Data Contributor | Provides verified data contributions |
+| Staff            | Dubious Disc staff member            |
+| Admin            | Full platform administrator          |
+
+---
+
+## UserRole
+
+**Purpose:**
+
+Connects users and roles.
+
+This is a many-to-many relationship.
+
+A user can have multiple roles.
+
+A role can belong to many users.
+
+Example:
+
+```
+User
+ |
+ └── UserRole
+       |
+       └── Role
+```
+
+Example user:
+
+```
+User: Example Player
+
+Roles:
+- Player
+- Organizer
+- Judge
+```
+
+---
+
+# Relationship Diagram
+
+```
+                 Game
+                  |
+                  |
+                User
+                  |
+                  |
+              UserRole
+                  |
+                  |
+                Role
+```
+
+---
+
+# Design Decisions
+
+## One Account, Multiple Roles
+
+Dubious Disc uses a single identity model.
+
+A user does not create separate accounts for different responsibilities.
+
+Example:
+
+A tournament organizer who also plays competitively should have:
+
+```
+User
+ |
+ ├── Player
+ └── Organizer
+```
+
+not:
+
+```
+Player Account
+
+Organizer Account
+```
+
+---
+
+## Why Roles Are Separate
+
+Roles are separated from users because permissions can change.
+
+Examples:
+
+A user may:
+
+* gain organizer approval
+* become a judge
+* join staff
+* lose a role
+
+The role system allows these changes without changing the user database structure.
+
+---
+
+# Completed Database Migration History
+
+The identity foundation was created through these migrations:
+
+```
+20260801164940_initial_user_model
+
+Creates:
+- User
+
+
+20260802120037_add_game_model
+
+Creates:
+- Game
+
+
+20260802120741_add_role_system
+
+Creates:
+- Role
+- UserRole
+- User ↔ Role relationship
+```
+
+---
+
+# Seed Data
+
+The following default roles are automatically created through:
+
+```
+prisma/seed.js
+```
+
+Current seeded roles:
+
+```
+Player
+Organizer
+Judge
+Content Creator
+Data Contributor
+Staff
+Admin
+```
+
+The seed system uses upsert behavior, allowing it to safely run multiple times without creating duplicates.
+
+---
+
+# Current Status
+
+```
+IDENTITY SYSTEM
+
+✅ User model
+✅ Game model
+✅ Role model
+✅ UserRole relationship
+✅ Default role seeding
+✅ Prisma migrations
+✅ Git checkpoint saved
+```
+
+---
+
+# Next Planned System
+
+## Verification System
+
+The next database layer will add trust and credential verification.
+
+Planned purpose:
+
+* Verify organizer credentials
+* Verify judge credentials
+* Verify game-specific roles
+* Track verification status
+* Record approval history
+
+```
+User
+ |
+ └── Verification
+```

@@ -1,0 +1,489 @@
+# Dubious Disc Backend Documentation
+## Verification System v1.0
+
+---
+
+# Overview
+
+The Verification System is the foundation of trust and accountability within Dubious Disc.
+
+Its purpose is to verify user credentials and maintain a permanent history of verification attempts.
+
+Dubious Disc separates:
+
+Role = Permission / Access
+
+Verification = Proof / Credential History
+
+Example:
+
+User
+ |
+ ├── Role
+ |     └── Organizer
+ |
+ └── Verification
+       ├── Type: Organizer
+       ├── Status: Approved
+       └── Verified By: Staff Member
+
+---
+
+# Goals
+
+The Verification System provides:
+
+- Credential tracking
+- Organizer verification
+- Judge verification
+- Community trust indicators
+- Staff approval workflow
+- Historical records
+- Future moderation support
+
+---
+
+# Design Philosophy
+
+Verification records are never overwritten.
+
+Every submission creates a new record.
+
+Example:
+
+User: Example Organizer
+
+Verification #1
+----------------
+Type:
+Organizer
+
+Status:
+Rejected
+
+Reason:
+Invalid credential
+
+
+Verification #2
+----------------
+Type:
+Organizer
+
+Status:
+Approved
+
+This provides:
+
+- Audit history
+- Accountability
+- Dispute resolution
+- Transparency
+
+---
+
+# Database Models
+
+## User
+
+Represents a Dubious Disc account.
+
+Current fields:
+
+- id
+- username
+- email
+- createdAt
+- updatedAt
+
+Relationships:
+
+User
+
+- Roles
+- Submitted Verifications
+- Approved Verifications
+
+---
+
+## Game
+
+Represents supported games.
+
+Examples:
+
+- Pokémon TCG
+- Magic: The Gathering
+- One Piece Card Game
+
+Current fields:
+
+- id
+- name
+- shortName
+- publisher
+- website
+- isActive
+- createdAt
+- updatedAt
+
+Relationships:
+
+Game
+
+- Verifications
+
+---
+
+## Role
+
+Represents platform permissions.
+
+Examples:
+
+- Admin
+- Organizer
+- Judge
+- Moderator
+
+Current fields:
+
+- id
+- name
+- description
+- createdAt
+- updatedAt
+
+---
+
+## UserRole
+
+Join table connecting users and roles.
+
+Structure:
+
+User
+
+UserRole
+
+Role
+
+Fields:
+
+- id
+- userId
+- roleId
+- createdAt
+
+---
+
+# Verification Model
+
+The main trust record.
+
+Fields:
+
+| Field | Purpose |
+|---|---|
+| id | Unique verification ID |
+| userId | User being verified |
+| gameId | Optional game association |
+| type | Credential type |
+| status | Current state |
+| evidence | Proof reference |
+| notes | Internal notes |
+| verifiedById | Approving staff member |
+| verifiedAt | Approval timestamp |
+| createdAt | Submission date |
+| updatedAt | Last update |
+
+---
+
+# Verification Relationships
+
+## User Submissions
+
+A user can have many verification attempts.
+
+User
+
+- Verification[]
+  
+Example:
+
+Admin
+
+Verification History:
+
+- Organizer Pending
+- Organizer Approved
+- Judge Rejected
+
+---
+
+## Verification Approval
+
+Staff approval is tracked separately.
+
+User
+
+- Approved Verification[]
+
+Example:
+
+Staff Member
+
+Approved:
+
+- Organizer verification
+- Judge verification
+
+---
+
+## Game Association
+
+Verification may optionally belong to a game.
+
+Example:
+
+Pokémon TCG
+
+- Organizer Verification
+
+This allows future support for multiple TCG ecosystems.
+
+---
+
+# Verification Types
+
+Location:
+
+src/constants/verification.js
+
+Current values:
+
+- Professor
+- Organizer
+- Judge
+- Content Creator
+- Community Partner
+- Data Contributor
+
+---
+
+# Verification Statuses
+
+Current values:
+
+- Pending
+- Approved
+- Rejected
+- Expired
+- Revoked
+
+---
+
+# Backend Architecture
+
+The verification API follows:
+
+Request
+
+↓
+
+Route
+
+↓
+
+Controller
+
+↓
+
+Service
+
+↓
+
+Prisma
+
+↓
+
+PostgreSQL
+
+---
+
+# File Structure
+
+Current implementation:
+
+backend/src
+
+├── constants
+│   └── verification.js
+
+├── controllers
+│   └── verification.controller.js
+
+├── routes
+│   └── verification.routes.js
+
+├── services
+│   └── verification.service.js
+
+└── server.js
+
+---
+
+# API Endpoints
+
+## Create Verification
+
+POST
+
+/api/verifications
+
+Purpose:
+
+Submit a new verification request.
+
+Example request:
+
+{
+  "userId": "user-id",
+  "type": "Organizer",
+  "status": "Pending",
+  "evidence": "Credential reference"
+}
+
+Response:
+
+{
+  "success": true,
+  "data": {
+    "id": "verification-id"
+  }
+}
+
+---
+
+## Get User Verification History
+
+GET
+
+/api/verifications/user/:userId
+
+Purpose:
+
+Retrieve all verification attempts for a user.
+
+Example:
+
+User
+
+Verification History:
+
+1. Organizer
+   Pending
+
+2. Judge
+   Approved
+
+---
+
+# Testing Completed
+
+The following workflow has been verified:
+
+Create Verification
+
+PowerShell
+    |
+POST Request
+    |
+Express API
+    |
+Database Insert
+    |
+201 Created
+
+
+Retrieve Verification
+
+GET Request
+    |
+Express API
+    |
+Database Query
+    |
+200 Success
+
+---
+
+# Current Status
+
+Version:
+
+Verification System v1.0
+
+Status:
+
+COMPLETE
+
+Completed:
+
+✅ Database models  
+✅ Prisma migration  
+✅ Constants  
+✅ Service layer  
+✅ Controller layer  
+✅ API routes  
+✅ Server integration  
+✅ End-to-end testing  
+✅ Git checkpoint  
+
+---
+
+# Future Improvements
+
+Planned but not implemented:
+
+- Document upload handling
+- Automated credential checks
+- Expiration dates
+- Staff review dashboard
+- Verification badges
+- Public profile indicators
+- Audit logs
+
+---
+
+# Next System Dependency
+
+## Event Management System
+
+Reason:
+
+Verified organizers need a place to create and manage tournaments/events.
+
+Architecture:
+
+Verification
+
+↓
+
+Events
+
+↓
+
+Players
+
+↓
+
+Decks
+
+↓
+
+Results
+
+↓
+
+Statistics
