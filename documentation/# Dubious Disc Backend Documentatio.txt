@@ -487,3 +487,56 @@ Results
 ↓
 
 Statistics
+
+## Event Registration System
+
+### Overview
+
+The Event Registration system allows users to register for tournament events.
+
+It connects:
+- Users
+- Events
+- Games
+- Tournament participation records
+
+### Database Models
+
+#### EventRegistration
+
+Fields:
+
+- `id` — Unique registration ID
+- `eventId` — Connected event
+- `userId` — Registered player
+- `status` — Registration status
+- `createdAt`
+- `updatedAt`
+
+### Relationships
+
+User:
+- Can have multiple event registrations
+
+Event:
+- Can have multiple registrations
+
+EventRegistration:
+- Belongs to one user
+- Belongs to one event
+
+### API Endpoints
+
+#### Create Registration
+
+`POST /api/registrations`
+
+Creates a player registration for an event.
+
+Example:
+
+```json
+{
+  "eventId": "event-id",
+  "userId": "user-id"
+}
