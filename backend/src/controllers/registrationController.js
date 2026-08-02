@@ -56,9 +56,49 @@ async function getUserRegistrations(req, res) {
   }
 }
 
+async function removeRegistration(req, res) {
+  try {
+    const registration =
+      await registrationService.removeRegistration(req.params.id);
+
+    res.json({
+      success: true,
+      data: registration
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      error: error.message
+    });
+  }
+}
+
+async function updateRegistrationStatus(req, res) {
+  try {
+    const registration =
+      await registrationService.updateRegistrationStatus(
+        req.params.id,
+        req.body.status
+      );
+
+    res.json({
+      success: true,
+      data: registration
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      error: error.message
+    });
+  }
+}
 
 module.exports = {
   createRegistration,
   getEventRegistrations,
-  getUserRegistrations
+  getUserRegistrations,
+  removeRegistration,
+  updateRegistrationStatus
 };

@@ -23,5 +23,14 @@ router.get(
   registrationController.getUserRegistrations
 );
 
+router.delete(
+  "/:id",
+  registrationController.removeRegistration
+);
+
+router.patch(
+  "/:id/status",
+  registrationController.updateRegistrationStatus
+);
 
 module.exports = router;

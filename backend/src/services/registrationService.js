@@ -86,9 +86,60 @@ async function getUserRegistrations(userId) {
   });
 }
 
+async function removeRegistration(id) {
+  const registration = await prisma.eventRegistration.findUnique({
+    where: {
+      id
+    }
+  });
+
+  if (!registration) {
+    throw new Error("Registration not found");
+  }
+
+  return prisma.eventRegistration.delete({
+    where: {
+      id
+    }
+  });
+}
+
+async function updateRegistrationStatus(id, status) {
+  const registration = await prisma.eventRegistration.findUnique({
+    where: {
+      id
+    }
+  });
+
+  if (!registration) {
+    throw new Error("Registration not found");
+  }
+
+  const allowedStatuses = [
+    "Registered",
+    "Checked-In",
+    "Dropped",
+    "Disqualified"
+  ];
+
+  if (!allowedStatuses.includes(status)) {
+    throw new Error("Invalid registration status");
+  }
+
+  return prisma.eventRegistration.update({
+    where: {
+      id
+    },
+    data: {
+      status
+    }
+  });
+}
 
 module.exports = {
   registerUser,
   getEventRegistrations,
-  getUserRegistrations
+  getUserRegistrations,
+  removeRegistration,
+updateRegistrationStatus
 };

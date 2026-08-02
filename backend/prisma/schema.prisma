@@ -112,7 +112,9 @@ model Event {
 
   organizer User @relation(fields: [organizerId], references: [id])
 
-  registrations EventRegistration[]
+    registrations EventRegistration[]
+
+rounds TournamentRound[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -131,4 +133,49 @@ model EventRegistration {
 
   event Event @relation(fields: [eventId], references: [id])
   user User @relation(fields: [userId], references: [id])
+matchesAsPlayerOne Match[] @relation("PlayerOneMatch")
+
+matchesAsPlayerTwo Match[] @relation("PlayerTwoMatch")
+
+matchesWon Match[] @relation("WinnerMatch")
+}
+model TournamentRound {
+  id String @id @default(uuid())
+
+  eventId String
+
+  roundNumber Int
+
+  status String @default("Pending")
+
+  event Event @relation(fields: [eventId], references: [id])
+
+  matches Match[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Match {
+  id String @id @default(uuid())
+
+  roundId String
+
+  playerOneId String
+  playerTwoId String?
+
+  winnerId String?
+
+  result String?
+
+  round TournamentRound @relation(fields: [roundId], references: [id])
+
+  playerOne EventRegistration @relation("PlayerOneMatch", fields: [playerOneId], references: [id])
+
+  playerTwo EventRegistration? @relation("PlayerTwoMatch", fields: [playerTwoId], references: [id])
+
+  winner EventRegistration? @relation("WinnerMatch", fields: [winnerId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

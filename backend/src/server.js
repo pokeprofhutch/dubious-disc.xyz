@@ -6,8 +6,11 @@ const verificationRoutes = require("./routes/verification.routes");
 
 const eventRoutes = require("./routes/eventRoutes");
 const registrationRoutes = require("./routes/registrationRoutes");
+const roundRoutes = require("./routes/roundRoutes");
+const matchRoutes = require("./routes/matchRoutes");
 
 console.log("registrationRoutes:", registrationRoutes);
+console.log("matchRoutes:", matchRoutes);
 
 const app = express();
 
@@ -17,6 +20,8 @@ app.use(express.json());
 app.use("/api/verifications", verificationRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/registrations", registrationRoutes);
+app.use("/api/rounds", roundRoutes);
+app.use("/api/matches", matchRoutes);
 
 app.get("/", (req, res) => {
   res.json({
