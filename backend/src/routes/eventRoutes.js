@@ -14,6 +14,11 @@ router.put(
   eventController.updateEvent
 );
 
+router.patch(
+  "/:id/status",
+  eventController.updateEventStatus
+);
+
 router.get(
   "/",
   eventController.getEvents

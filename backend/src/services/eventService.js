@@ -62,6 +62,29 @@ async function updateEvent(id, data) {
   });
 }
 
+async function updateEventStatus(id, status) {
+  const allowedStatuses = [
+    "Draft",
+    "Open",
+    "Closed",
+    "Completed",
+    "Cancelled"
+  ];
+
+  if (!allowedStatuses.includes(status)) {
+    throw new Error("Invalid event status");
+  }
+
+  return prisma.event.update({
+    where: {
+      id
+    },
+
+    data: {
+      status
+    }
+  });
+}
 
 async function getEvents() {
   return prisma.event.findMany({
@@ -135,6 +158,7 @@ async function getEvent(id) {
 module.exports = {
   createEvent,
   updateEvent,
+  updateEventStatus,
   getEvents,
   getOrganizerEvents,
   getEvent

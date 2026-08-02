@@ -40,6 +40,26 @@ async function updateEvent(req, res) {
   }
 }
 
+async function updateEventStatus(req, res) {
+  try {
+    const event =
+      await eventService.updateEventStatus(
+        req.params.id,
+        req.body.status
+      );
+
+    res.json({
+      success: true,
+      data: event
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      error: error.message
+    });
+  }
+}
 
 async function getEvents(req, res) {
   try {
@@ -102,6 +122,7 @@ async function getEvent(req, res) {
 module.exports = {
   createEvent,
   updateEvent,
+  updateEventStatus,
   getEvents,
   getOrganizerEvents,
   getEvent
