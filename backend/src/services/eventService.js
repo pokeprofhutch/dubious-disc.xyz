@@ -36,6 +36,33 @@ async function createEvent(data) {
 }
 
 
+async function updateEvent(id, data) {
+  return prisma.event.update({
+    where: {
+      id
+    },
+
+    data: {
+      name: data.name,
+      description: data.description,
+
+      format: data.format,
+
+      eventDate: data.eventDate
+        ? new Date(data.eventDate)
+        : undefined,
+
+      location: data.location,
+      city: data.city,
+      state: data.state,
+      country: data.country,
+
+      status: data.status
+    }
+  });
+}
+
+
 async function getEvents() {
   return prisma.event.findMany({
     include: {
@@ -60,6 +87,7 @@ async function getOrganizerEvents(organizerId) {
     where: {
       organizerId
     },
+
     include: {
       game: true,
       organizer: {
@@ -69,6 +97,7 @@ async function getOrganizerEvents(organizerId) {
         }
       }
     },
+
     orderBy: {
       eventDate: "asc"
     }
@@ -105,6 +134,7 @@ async function getEvent(id) {
 
 module.exports = {
   createEvent,
+  updateEvent,
   getEvents,
   getOrganizerEvents,
   getEvent
