@@ -540,3 +540,37 @@ Example:
   "eventId": "event-id",
   "userId": "user-id"
 }
+## Organizer Event Management
+
+### Overview
+
+Organizers can retrieve events they own for dashboard and management purposes.
+
+### API Endpoint
+
+#### Get Organizer Events
+
+`GET /api/events/organizer/:organizerId`
+
+Returns all events created by a specific organizer.
+
+Example:
+
+
+Response:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "event-id",
+      "name": "Tournament Name",
+      "organizer": {
+        "id": "user-id",
+        "username": "organizer"
+      }
+    }
+  ]
+}
+
