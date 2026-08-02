@@ -42,6 +42,34 @@ async function main() {
 
     console.log("Organizer role assigned");
   }
+  const games = [
+  {
+    name: "Pokémon Trading Card Game",
+    shortName: "Pokemon TCG",
+    publisher: "The Pokémon Company",
+    website: "https://www.pokemon.com/us/pokemon-tcg/"
+  },
+  {
+    name: "Magic: The Gathering",
+    shortName: "MTG",
+    publisher: "Wizards of the Coast",
+    website: "https://magic.wizards.com/"
+  }
+];
+
+
+for (const game of games) {
+  await prisma.game.upsert({
+    where: {
+      name: game.name
+    },
+    update: {},
+    create: game
+  });
+}
+
+
+console.log("Default games created");
 }
 
 main()
