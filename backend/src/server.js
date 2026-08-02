@@ -5,6 +5,9 @@ require("dotenv").config();
 const verificationRoutes = require("./routes/verification.routes");
 
 const eventRoutes = require("./routes/eventRoutes");
+const registrationRoutes = require("./routes/registrationRoutes");
+
+console.log("registrationRoutes:", registrationRoutes);
 
 const app = express();
 
@@ -13,6 +16,7 @@ app.use(express.json());
 
 app.use("/api/verifications", verificationRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/registrations", registrationRoutes);
 
 app.get("/", (req, res) => {
   res.json({

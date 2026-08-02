@@ -12,6 +12,7 @@ model User {
   email    String @unique
 
   roles UserRole[]
+  registrations EventRegistration[]
 
   verifications Verification[] @relation("UserVerifications")
   approvedVerifications Verification[] @relation("VerificationApprover")
@@ -108,7 +109,23 @@ model Event {
     game Game @relation(fields: [gameId], references: [id])
 
   organizer User @relation(fields: [organizerId], references: [id])
-  
+
+registrations EventRegistration[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+model EventRegistration {
+  id String @id @default(uuid())
+
+  eventId String
+  userId String
+
+  status String @default("Registered")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
