@@ -1,7 +1,7 @@
 require("dotenv").config();
 
-const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
+const { PrismaClient } = require("@prisma/client");
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -12,48 +12,36 @@ const prisma = new PrismaClient({
 });
 
 async function main() {
-  const roles = [
-    {
-      name: "Player",
-      description: "Competitive player account"
+  const user = await prisma.user.upsert({
+    where: {
+      email: "admin@dubious-disc.xyz",
     },
-    {
+    update: {},
+    create: {
+      username: "admin",
+      email: "admin@dubious-disc.xyz",
+    },
+  });
+
+  console.log("Test user created:");
+  console.log(user);
+
+  const organizerRole = await prisma.role.findUnique({
+    where: {
       name: "Organizer",
-      description: "Tournament organizer"
     },
-    {
-      name: "Judge",
-      description: "Game judge or rules official"
-    },
-    {
-      name: "Content Creator",
-      description: "Creates articles, guides, or media"
-    },
-    {
-      name: "Data Contributor",
-      description: "Contributes verified data"
-    },
-    {
-      name: "Staff",
-      description: "Dubious Disc staff member"
-    },
-    {
-      name: "Admin",
-      description: "Full platform administrator"
-    }
-  ];
+  });
 
-  for (const role of roles) {
-    await prisma.role.upsert({
-      where: {
-        name: role.name
+  if (organizerRole) {
+    await prisma.userRole.create({
+      data: {
+        userId: user.id,
+        roleId: organizerRole.id,
       },
-      update: {},
-      create: role
     });
-  }
 
-  console.log("Default roles created");
+    console.log("Organizer role assigned");
+  }
 }
 
 main()
