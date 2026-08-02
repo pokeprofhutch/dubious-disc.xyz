@@ -1,5 +1,6 @@
 const eventService = require("../services/eventService");
 
+
 async function createEvent(req, res) {
   try {
     const event = await eventService.createEvent(req.body);
@@ -28,7 +29,26 @@ async function getEvents(req, res) {
     });
 
   } catch (error) {
-    res.status(500).json({
+    res.status(400).json({
+      success: false,
+      error: error.message
+    });
+  }
+}
+
+
+async function getOrganizerEvents(req, res) {
+  try {
+    const events =
+      await eventService.getOrganizerEvents(req.params.organizerId);
+
+    res.json({
+      success: true,
+      data: events
+    });
+
+  } catch (error) {
+    res.status(400).json({
       success: false,
       error: error.message
     });
@@ -38,7 +58,8 @@ async function getEvents(req, res) {
 
 async function getEvent(req, res) {
   try {
-    const event = await eventService.getEvent(req.params.id);
+    const event =
+      await eventService.getEvent(req.params.id);
 
     res.json({
       success: true,
@@ -46,7 +67,7 @@ async function getEvent(req, res) {
     });
 
   } catch (error) {
-    res.status(404).json({
+    res.status(400).json({
       success: false,
       error: error.message
     });
@@ -57,5 +78,6 @@ async function getEvent(req, res) {
 module.exports = {
   createEvent,
   getEvents,
+  getOrganizerEvents,
   getEvent
 };

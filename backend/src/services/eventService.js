@@ -55,6 +55,27 @@ async function getEvents() {
 }
 
 
+async function getOrganizerEvents(organizerId) {
+  return prisma.event.findMany({
+    where: {
+      organizerId
+    },
+    include: {
+      game: true,
+      organizer: {
+        select: {
+          id: true,
+          username: true
+        }
+      }
+    },
+    orderBy: {
+      eventDate: "asc"
+    }
+  });
+}
+
+
 async function getEvent(id) {
   const event = await prisma.event.findUnique({
     where: {
@@ -85,5 +106,6 @@ async function getEvent(id) {
 module.exports = {
   createEvent,
   getEvents,
+  getOrganizerEvents,
   getEvent
 };

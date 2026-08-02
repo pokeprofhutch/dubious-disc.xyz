@@ -14,7 +14,10 @@ router.get(
   "/",
   eventController.getEvents
 );
-
+router.get(
+  "/organizer/:organizerId",
+  eventController.getOrganizerEvents
+);
 
 router.get(
   "/:id",
