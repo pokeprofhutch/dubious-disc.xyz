@@ -11,4 +11,10 @@ router.post(
 );
 
 
+router.patch(
+  "/:matchId/result",
+  matchController.recordMatchResult
+);
+
+
 module.exports = router;

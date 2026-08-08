@@ -2,8 +2,7 @@ const express = require("express");
 
 const router = express.Router();
 
-const roundController =
-  require("../controllers/roundController");
+const roundController = require("../controllers/roundController");
 
 
 router.post(
@@ -15,6 +14,12 @@ router.post(
 router.get(
   "/event/:eventId",
   roundController.getEventRounds
+);
+
+
+router.patch(
+  "/:roundId/complete",
+  roundController.completeRound
 );
 
 

@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const standingsRoutes = require("./routes/standingsRoutes");
 require("dotenv").config();
 
 const verificationRoutes = require("./routes/verification.routes");
@@ -22,6 +23,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/registrations", registrationRoutes);
 app.use("/api/rounds", roundRoutes);
 app.use("/api/matches", matchRoutes);
+app.use("/api/standings", standingsRoutes);
 
 app.get("/", (req, res) => {
   res.json({
